@@ -1,15 +1,13 @@
----
-title: Columnar Data Organization
----
+# Columnar Data Organization
 
-# Columns
+## Columns
 
 OmniSciDB is a columnar database. Columns in OmniSciDB are organized
 into fragments (striping across rows) and chunks (the intersection of a
 column and a fragment). The following sections describe fragment and
 chunk organization and layout in depth.
 
-# Fragments
+## Fragments
 
 A fragment describes a horizontal partition of a set of rows in a table.
 A set of fragments makes up a table (see Diagram below). By default,
@@ -19,7 +17,7 @@ TABLE](https://docs.omnisci.com/latest/5_tables.html#create-table-1)).
 
 ![image](/img/fragment.png)
 
-# Chunks {#chunk-label}
+## Chunks {#chunk-label}
 
 A chunk represents a vertical partition of a fragment. The set of chunks
 corresponding to the same set of rows across all columns in a given
@@ -63,7 +61,7 @@ struct ChunkMetadata {
 }
 ```
 
-## Example for chunk physical representations
+### Example for chunk physical representations
 
 The example is based on a table **t**, defined using the below DDL, with
 the default fragment size of 32 million rows and default chunk size of 1
@@ -105,7 +103,7 @@ The second fragment contains the remaining 8M records:
 During import, the **Fragmenter** handles assigning input data to a
 fragment and creating new fragments once the current fragment is full.
 
-## ChunkKey {#chunk-key-label}
+### ChunkKey {#chunk-key-label}
 
 The [ChunkKey]{.title-ref} is a set of integer values that uniquely
 identify a chunk. The [ChunkKey]{.title-ref} is represented using a C++

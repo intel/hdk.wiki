@@ -1,6 +1,4 @@
----
-title: Memory Layout
----
+# Memory Layout
 
 Once data is loaded from disk (see `./physical_layout`{.interpreted-text
 role="doc"}), the higher level memory hierarchies in the

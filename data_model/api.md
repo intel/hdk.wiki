@@ -1,6 +1,4 @@
----
-title: External API
----
+# External API
 
 OmniSciDB uses Apache\'s Thrift software framework for all external
 client communication. The open source clients shipped with the
@@ -17,7 +15,7 @@ OmniSciDB also use the Thrift communication framework. For example,
 communications between OmniSciDB and Apache Calcite are facilitated via
 Thrift.
 
-# Design
+## Design
 
 OmniSci has developed a rich set of Thrift based API calls. The bindings
 for the these calls can be found in the file
@@ -57,7 +55,7 @@ to process the API calls can be found in the file
 [CalciteServerHandler.java]{.title-ref} under [java/calcite]{.title-ref}
 in the repository.
 
-# Protocols
+## Protocols
 
 The OmniSci database server presents the Thrift interface using either
 Thrift\'s \'binary\' or \'json\' protocols. When using json, Thrift will
@@ -83,22 +81,14 @@ server can not open a port for a specific protocol in both both
 encrypted and non-encrypted format; for example it can not open a
 [binary]{.title-ref} port and [binary encrypted]{.title-ref} port.
 
-+----------------+--------------------------------------+
 | Client process | Protocols                            |
-+================+======================================+
+| -------------- | ------------------------------------ |
 | JDBC Driver    | > Binary/Binary Encrypted/HTTP/HTTPS |
-+----------------+--------------------------------------+
 | Omnisql        | > Binary/Binary Encrypted/HTTP/HTTPS |
-+----------------+--------------------------------------+
 | SQLImporter    | > Binary/HTTP/HTTPS                  |
-+----------------+--------------------------------------+
 | KafkaImporter  | > Binary/HTTP/HTTPS                  |
-+----------------+--------------------------------------+
 | StreamInserter | > Binary/HTTP/HTTPS                  |
-+----------------+--------------------------------------+
 | Pymapd         | > Binary/Binary Encrypted/HTTP/HTTPS |
-+----------------+--------------------------------------+
 | Julia          | > Binary                             |
-+----------------+--------------------------------------+
 
 : OmniSci Open Source Clients

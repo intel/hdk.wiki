@@ -1,6 +1,4 @@
----
-title: DUMP TABLE and RESTORE TABLE Statements
----
+# DUMP TABLE and RESTORE TABLE Statements
 
 **DUMP TABLE** statement archives data files and string dictionary files
 of a table to a gzip-compressed tar file.
@@ -8,7 +6,7 @@ of a table to a gzip-compressed tar file.
 **RESTORE TABLE** statement restores or migrates data files and string
 dictionary files of a table from a gzip-compressed tar file.
 
-# Syntax
+## Syntax
 
 DUMP TABLE *table* TO *\'tgz_file_path\`*;
 
@@ -18,7 +16,7 @@ Note: When table *table* does not exist in current database, RESTORE
 TABLE creates a new table named *table* and migrates the table files in
 *tgz_file_path* to the table.
 
-# File Format
+## File Format
 
 Inside the tar archive, **native** Omnisci file formats are reused
 instead of inventing new ones for dumping table data and dictionary
@@ -50,7 +48,7 @@ Note:
     for example on migrating a 3-shard table to become 4-shard. It is
     doable in next releases if necessary.
 
-# DUMP TABLE
+## DUMP TABLE
 
 Besides data files and dictionary files of a table, DUMP TABLE creates
 and includes the following files in the tar file:
@@ -110,7 +108,7 @@ creates the tar file **/tmp/Orz.tgz** consisting of the following files:
     $ cat _table.epoch
     50
 
-# RESTORE TABLE
+## RESTORE TABLE
 
 On executing a **RESTORE TABLE** statement, OmniSci core will
 accommodate those data and dict files archived in the input tar file to

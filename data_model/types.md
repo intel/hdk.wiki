@@ -1,13 +1,11 @@
----
-title: Data Types
----
+# Data Types
 
 OmniSciDB supports a variety of data types, including scalar types with
 an optional encoding and variable length types. The full list of data
 types is available on in OmniSciDB [user facing
 documentation](https://docs.omnisci.com/latest/5_datatypes.html#fixed-encoding).
 
-# Scalar Types
+## Scalar Types
 
 Scalar types (e.g. [INT]{.title-ref}, [DOUBLE]{.title-ref},
 [DATE]{.title-ref}) are stored in compact buffers using the smallest
@@ -16,7 +14,7 @@ each entry in a 4 byte \"slot\", and the [n\`th entry could be found by
 incrementing the pointer to the start of the buffer by \`n \*
 4]{.title-ref} bytes.
 
-# Scalar Types with Encoding
+## Scalar Types with Encoding
 
 OmniSciDB supports an optional [encoding]{.title-ref} parameter for most
 scalar types. An [encoding]{.title-ref} allows a type to be stored with
@@ -40,7 +38,7 @@ Note that we use the term [encoding]{.title-ref} and not
 and not the entire buffer. An encoded buffer still supports random
 access without transformation of the entire buffer.
 
-# Variable Length Types
+## Variable Length Types
 
 Variable length data types (arrays and none-encoded strings) consist of
 two buffers; an index buffer and a data buffer. The index buffer

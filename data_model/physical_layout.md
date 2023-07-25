@@ -1,6 +1,4 @@
----
-title: Physical Data Layout
----
+# Physical Data Layout
 
 OmniSciDB includes a full-featured storage layer to manage the
 persistence and modification of table data stored on disk.
@@ -19,7 +17,7 @@ the current database (see diagram
 ![File Manager Object
 Hierarchy](/img/DataMgr.png){#file-manager-structure .align-center}
 
-# Directory Structure
+## Directory Structure
 
 The OmniSciDB data directory contains a [mapd_data]{.title-ref} folder
 which stores the physical data pages for each table. Everytime a table
@@ -38,7 +36,7 @@ Within the data directory, data is stored in multipage files which vary
 in number, size, and makeup depending on the width, row count, and
 insert / update / delete activity for the table.
 
-## Epoch
+### Epoch
 
 OmniSciDB implements recovery and rollback via an [epoch]{.title-ref}.
 The [epoch]{.title-ref} is a monotonically incrementing integer starting
@@ -55,7 +53,7 @@ a job fails before checkpointing, the previous [epoch]{.title-ref} value
 is used and pages with [epoch]{.title-ref} values higher than the last
 committed value are ignored and overwritten.
 
-# Data Multipages
+## Data Multipages
 
 Table data is stored in **data multipages** in the data directory. The
 naming format for a data multipage file is
@@ -80,7 +78,7 @@ is specified by the [GlobalFileMgr]{.title-ref} during load.
 A \'page\' directly corresponds to an in-memory [Chunk]{.title-ref} (see
 `chunk-label`{.interpreted-text role="ref"}).
 
-## Example Data Page:
+### Example Data Page:
 
 Consider the following table:
 
@@ -96,7 +94,7 @@ one for the \'hidden\' delete column.
 ![Data File Internal Format](/img/datapage.png){#internal-file-format
 .align-center}
 
-# Metadata Pages
+## Metadata Pages
 
 Table metadata is stored in a metadata multipage file (or multiple
 files). Metadata pages contain metadata information for each data page
