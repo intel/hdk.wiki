@@ -117,15 +117,8 @@ the next step.
 The table below describes the [ChunkKey]{.title-ref} representation for
 common chunk indexing scenarios across the system.
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  ChunkKey\[0\]   ChunkKey\[1\]   ChunkKey\[2\]   ChunkKey\[3\]   ChunkKey\[4\]   Description
-  --------------- --------------- --------------- --------------- --------------- -----------------------------------------------------------------------------------------------------------
-  -1              idx \< 0        idx \> 0        idx == 0                        Ephemeral temp chunk (only one fragment currently supported)
-
-  db \> 0         tb \> 0         col \> 0        frag \>= 0                      References a scalar chunk from OmniSciDB storage
-
-  db \> 0         tb \> 0         col \> 0        frag \>= 0      var \> 0        References a unique varlen chunk from OmniSciDB storage. Var indicates whether the chunk is a data chunk or
-                                                                                  an index (offset) chunk
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  : CHUNK KEY MAPPING
+| ChunkKey[0] | ChunkKey[1] | ChunkKey[2] | ChunkKey[3] | ChunkKey[4] | Description                                                                                                                          |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| -1          | idx < 0     | idx > 0     | idx == 0    |             | Ephemeral temp chunk (only one fragment currently supported)                                                                         |                                             
+| db > 0      | tb > 0      | col > 0     | frag >= 0   |             | References a scalar chunk from OmniSciDB storage                                                                                     |
+| db > 0      | tb > 0      | col > 0     | frag >= 0   | var > 0     | References a unique varlen chunk from OmniSciDB storage. Var indicates whether the chunk is a data chunk or an index (offset) chunk  |
