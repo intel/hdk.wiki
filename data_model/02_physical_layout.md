@@ -91,7 +91,7 @@ table and populate it with a data file containing 256 pages. Three of
 the pages will contain data and a valid epoch: one for each column and
 one for the \'hidden\' delete column.
 
-![Data File Internal Format](/img/datapage.png){#internal-file-format
+![Data File Internal Format](https://github.com/intel-ai/hdk/blob/main/omniscidb/docs/source/img/datapage.png){#internal-file-format
 .align-center}
 
 ## Metadata Pages
