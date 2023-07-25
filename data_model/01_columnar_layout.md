@@ -15,7 +15,7 @@ each fragment will consist of 32 million records. Fragment size is
 configurable when the table is created (see [CREATE
 TABLE](https://docs.omnisci.com/latest/5_tables.html#create-table-1)).
 
-![image](/img/fragment.png)
+![image](https://github.com/intel-ai/hdk/blob/main/omniscidb/docs/source/img/fragment.png)
 
 ## Chunks {#chunk-label}
 
