@@ -15,7 +15,7 @@ the current database (see diagram
 `file-manager-structure`{.interpreted-text role="ref"}).
 
 ![File Manager Object
-Hierarchy](/img/DataMgr.png){#file-manager-structure .align-center}
+Hierarchy](https://github.com/intel-ai/hdk/blob/main/omniscidb/docs/source/img/DataMgr.png){#file-manager-structure .align-center}
 
 ## Directory Structure
 
